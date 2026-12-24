@@ -1,0 +1,803 @@
+What is a Data Lake?
+A Data Lake is a centralized storage system where we can store large amounts of data in its original format.
+
+It can store different types of data:
+- Structured data
+- Semi-structured data
+- Unstructured data
+Think of a Data Lake as a large storage warehouse where we keep all kinds of data for future processing and analysis.
+Real-world example
+Suppose you have an e-commerce company like Amazon.
+
+Your company generates data from multiple sources:
+1. Customer registration
+2. Product information
+3. Customer orders
+4. Payment transactions
+5. Website clicks
+6. Customer reviews
+7. Images and videos
+All this data can be stored in a centralized Data Lake.
+refer image - Data-Lake-architecture.png
+Types of data stored in a Data Lake
+A. Structured Data
+
+Data stored in a predefined format, usually rows and columns.
+
+Example:
+EmployeeId	EmployeeName	Salary
+1	Rahul	30000
+2	Amit	45000
+3	Priya	50000
+Common formats:
+- SQL Server tables
+- MySQL tables
+- PostgreSQL tables
+- CSV files
+B. Semi-Structured Data
+
+Data that does not follow a traditional table structure but has some organization.
+
+Example JSON:
+{
+  "EmployeeId": 101,
+  "EmployeeName": "Rahul",
+  "Skills": ["C#", "Python", "SQL"]
+}
+
+
+Common formats:
+- JSON
+- XML
+- Avro
+- Parquet
+C. Unstructured Data
+
+Data that does not follow a predefined tabular structure.
+
+Examples:
+- Images
+- Videos
+- Audio files
+- PDF documents
+- Text documents
+Important characteristics of a Data Lake
+Feature	Explanation
+Scalability	Stores terabytes or petabytes of data
+Flexibility	Supports different data formats
+Low-cost storage	Can use cloud object storage
+Schema-on-read	Structure can be applied when reading data
+Centralized storage	Data from multiple sources is stored together
+Analytics	Supports reporting, ML, and data analysis
+================================================================
+What is Delta Lake ?
+Delta Lake is an open-source storage framework that adds reliability and database-like capabilities to data stored in a Data Lake.
+
+Refer image-  Data-Lake-architecture.png
+Traditional Data Lakes can face several problems:
+- Duplicate records
+- Inconsistent data
+- Failed data updates
+- Difficult data version management
+- Concurrent read/write problems
+Delta Lake addresses many of these problems.
+Important features of Delta Lake
+1. ACID Transactions
+
+ACID stands for:
+Property	Meaning
+Atomicity	Transaction completes fully or not at all
+Consistency	Data remains valid
+Isolation	Concurrent operations are controlled
+Durability	Committed data is preserved
+For example, when updating employee salary records, Delta Lake helps ensure that readers do not see a partially committed transaction.
+
+2. Time Travel
+
+Time Travel allows you to access previous versions of a Delta table.
+
+Example:
+
+Suppose yesterday your employee table contained 1,000 records.
+
+Today, someone accidentally deletes 200 records.
+
+With Delta Lake's retained transaction history, you may be able to access the previous version and restore the data.
+
+Example SQL:
+SELECT *
+FROM Employee
+VERSION AS OF 5;
+
+
+This reads version 5 of the table, if that version is still available.
+
+3. Schema Enforcement
+
+Schema enforcement checks whether incoming data matches the table's defined structure.
+
+For example:
+
+Your Employee table expects:
+EmployeeId: Integer
+EmployeeName: String
+Salary: Decimal
+
+
+If incoming data has an incompatible format, Delta Lake can reject the write.
+
+4. Schema Evolution
+
+Schema evolution allows supported changes to the table schema.
+
+For example, adding a new column:
+EmployeeId
+EmployeeName
+Salary
+Department
+
+
+5. MERGE Operation
+
+Delta Lake supports inserting, updating, and deleting records through a MERGE operation.
+
+This is especially useful when processing incremental data.
+
+A Data Lake is a centralized storage system where we can store large amounts of data in its original format.
+
+It can store different types of data:
+- Structured data
+- Semi-structured data
+- Unstructured data
+Think of a Data Lake as a large storage warehouse where we keep all kinds of data for future processing and analysis.
+Real-world example
+Suppose you have an e-commerce company like Amazon.
+
+Your company generates data from multiple sources:
+1. Customer registration
+2. Product information
+3. Customer orders
+4. Payment transactions
+5. Website clicks
+6. Customer reviews
+7. Images and videos
+All this data can be stored in a centralized Data Lake.
+
+Types of data stored in a Data Lake
+A. Structured Data
+
+Data stored in a predefined format, usually rows and columns.
+
+Example:
+EmployeeId	EmployeeName	Salary
+1	Rahul	30000
+2	Amit	45000
+3	Priya	50000
+Common formats:
+- SQL Server tables
+- MySQL tables
+- PostgreSQL tables
+- CSV files
+
+B. Semi-Structured Data
+
+Data that does not follow a traditional table structure but has some organization.
+
+Example JSON:
+{
+  "EmployeeId": 101,
+  "EmployeeName": "Rahul",
+  "Skills": ["C#", "Python", "SQL"]
+}
+
+Common formats:
+- JSON
+- XML
+- Avro
+- Parquet
+C. Unstructured Data
+
+Data that does not follow a predefined tabular structure.
+
+Examples:
+- Images
+- Videos
+- Audio files
+- PDF documents
+- Text documents
+Important characteristics of a Data Lake
+Feature	Explanation
+Scalability	Stores terabytes or petabytes of data
+Flexibility	Supports different data formats
+Low-cost storage	Can use cloud object storage
+Schema-on-read	Structure can be applied when reading data
+Centralized storage	Data from multiple sources is stored together
+Analytics	Supports reporting, ML, and data analysis
+=================================================================================================
+What is databricks ?
+refer image -  Data-bricks.png
+defination- Databricks provides a platform where developers and data engineers can store, process, transform, analyze, and manage massive amounts of data.
+Databricks is a cloud-based platform used for:
+- Big Data processing
+- Data Engineering
+- Data Analytics
+- Data Science
+- Machine Learning
+- Generative AI
+- ETL (Extract, Transform, Load)
+
+It is built around Apache Spark and provides additional services for data management, governance, analytics, and AI.
+
+
+Why do we need Databricks?
+Consider a company that receives 100 million customer transactions every day.
+
+Processing this data using a normal Python script on one computer can become very slow or exceed available memory.
+
+Databricks uses distributed processing through Apache Spark.
+
+Instead of processing all data on one computer, it distributes the workload across multiple computers.
+
+For example: refer image (distributed-computing.png)
+This is called Distributed Computing.
+
+
+What is Apache Spark?
+
+Apache Spark is an open-source distributed computing engine used to process large amounts of data.
+
+Databricks uses Apache Spark as one of its core technologies.
+Why Spark?
+Suppose you have a CSV file containing 500 GB of customer data.
+
+You want to:
+- Read the file.
+- Remove duplicate records.
+- Filter inactive customers.
+- Calculate total sales.
+- Group sales by city.
+- Save the results.
+A normal Python program might struggle with this dataset on a single machine.
+
+Spark distributes the processing across multiple machines.
+Spark supports multiple programming languages
+Language	Usage
+Python	PySpark
+SQL	Spark SQL
+Scala	Native Spark development
+Java	Enterprise applications
+R	SparkR
+Important components of Spark
+see in image - Apache-Spark.png
+
+1. Driver
+
+The Driver is responsible for coordinating the Spark application.
+
+Responsibilities:
+- Accepts application instructions.
+- Creates execution plans.
+- Coordinates tasks.
+- Tracks execution.
+2. Executors
+
+Executors are processes that execute tasks and process data.
+
+Responsibilities:
+- Execute assigned tasks.
+- Perform computations.
+- Store intermediate data in memory or disk.
+3. Cluster Manager
+
+The Cluster Manager manages computing resources across the cluster.
+
+It allocates resources to Spark applications.
+
+4. Worker Nodes
+
+Worker nodes provide computing resources where executors run.
+Example
+Suppose you have 1 million employee records.
+
+Spark can divide this dataset into multiple partitions and process them in parallel.
+
+Instead of one computer processing all records, multiple workers process different partitions.
+
+=================================================================================================================
+What is Delta Lake ?
+Delta Lake is an open-source storage framework that adds reliability and database-like capabilities to data stored in a Data Lake.
+
+Traditional Data Lakes can face several problems:
+- Duplicate records
+- Inconsistent data
+- Failed data updates
+- Difficult data version management
+- Concurrent read/write problems
+Delta Lake addresses many of these problems.
+Important features of Delta Lake
+1. ACID Transactions
+
+ACID stands for:
+Property	Meaning
+Atomicity	Transaction completes fully or not at all
+Consistency	Data remains valid
+Isolation	Concurrent operations are controlled
+Durability	Committed data is preserved
+For example, when updating employee salary records, Delta Lake helps ensure that readers do not see a partially committed transaction.
+
+2. Time Travel
+
+Time Travel allows you to access previous versions of a Delta table.
+
+Example:
+
+Suppose yesterday your employee table contained 1,000 records.
+
+Today, someone accidentally deletes 200 records.
+
+With Delta Lake's retained transaction history, you may be able to access the previous version and restore the data.
+
+Example SQL:
+SELECT *
+FROM Employee
+VERSION AS OF 5;
+
+
+This reads version 5 of the table, if that version is still available.
+
+3. Schema Enforcement
+
+Schema enforcement checks whether incoming data matches the table's defined structure.
+
+For example:
+
+Your Employee table expects:
+EmployeeId: Integer
+EmployeeName: String
+Salary: Decimal
+
+
+If incoming data has an incompatible format, Delta Lake can reject the write.
+
+4. Schema Evolution
+
+Schema evolution allows supported changes to the table schema.
+
+For example, adding a new column:
+EmployeeId
+EmployeeName
+Salary
+Department
+
+
+5. MERGE Operation
+
+Delta Lake supports inserting, updating, and deleting records through a MERGE operation.
+
+This is especially useful when processing incremental data.
+
+=====================================================================================
+Differnce between Data Lake and Delta Lake ?
+
+
+Key differences at a glance
+
+
+Feature													Data Lake															Delta Lake
+Role												Storage location (e.g., object storage)									Storage/table layer on top of a data lake
+Data formats										Any raw format (JSON, CSV, logs, images, audio, Parquet)				Parquet data files paired with a transaction log (_delta_log/)
+ACID transactions									No																		Yes
+Schema handling										Schema-on-read; 														no built-in enforcement	Schema enforcement and controlled evolution
+History & rollbacks									Manual/limited															Time travel and version history
+Query optimizations	Basic; 							relies on folder layout or external tools								Compaction, file pruning/stats, Z-ordering, liquid clustering
+
+Data lakes are central repositories to store and process your raw data, no matter the size or format. 
+The term “Data Lake” comes from the analogy of a lake (“central repository”) which has many different rivers (“data streams”) flowing into it. 
+These data streams all end up in one place and are co-located without strict separation or pre-defined structuring.
+refre image -DataLake-Diff1.png
+
+Delta Lake is an open-source table format for storing data at scale. It improves the reliability, performance and developer experience of regular data lakes by giving you:
+
+ACID transactions for reliable reads and writes
+High-performance query optimization via file-skipping
+Data versioning and time travel
+Schema enforcement and evolution
+Flexible data operations like dropping/renaming columns, deleting rows and DML operations
+
+-------------
+Delta Lake vs Data Lake: File Listing
+To read your data from a Parquet data lake, you will first have to list all the files. File-listing operations can be slow and expensive, 
+especially in the cloud. This is because cloud file systems use key-value stores, which are slower at listing operations than UNIX filesystems.
+
+Delta Lake stores the paths to all of the underlying Parquet files in the transaction log. This is a separate file which doesn’t 
+require an expensive listing operation. The more files you have, the faster it will be to read your data with Delta Lake compared to regular Parquet files.
+refre image - fileListing-datalake-deltaLake.png
+====================================================================
+What is Lakehouse Architecture?
+Before understanding Lakehouse, let's understand two traditional systems.
+A. Data Warehouse
+A Data Warehouse is designed mainly for structured data, reporting, business intelligence, and analytical queries.
+
+Examples:
+- Amazon Redshift
+- Snowflake
+- Google BigQuery
+B. Data Lake
+A Data Lake stores structured, semi-structured, and unstructured data.
+
+Examples:
+- Amazon S3
+- Azure Data Lake Storage
+- Google Cloud Storage
+C. Lakehouse
+A Lakehouse combines important capabilities of Data Lakes and Data Warehouses.
+
+It provides:
+- Flexible storage.
+- Structured data management.
+- ACID transactions.
+- Data analytics.
+- Business intelligence.
+- Machine learning capabilities.
+
+Refer image -LakeHouse-architecure.png
+
+Databricks promotes the Lakehouse architecture.
+
+In simple terms:
+
+A Data Lake stores different types of data.
+
+A Data Warehouse organizes data for analytical queries.
+
+A Lakehouse combines flexible Data Lake storage with many of the management and reliability capabilities associated with Data Warehouses.
+
+=====================================================================
+What is Medallion Architecture?
+This is one of the most important concepts in Databricks and Data Engineering.
+
+Medallion Architecture organizes data into three main layers:
+1. Bronze Layer
+2. Silver Layer
+3. Gold Layer
+
+refer image- melladionArch
+
+1. Bronze Layer – Raw Data
+The Bronze layer stores raw data received from different sources.
+
+For example:
+
+Suppose we receive employee information from SQL Server.
+EmployeeId	Name	Salary
+1	Rahul	30000
+2	Amit	45000
+2	Amit	45000
+3	NULL	50000
+We store the incoming data in the Bronze layer without applying significant business transformations.
+
+Purpose:
+- Preserve original data.
+- Maintain historical records.
+- Support future reprocessing.
+- Keep source information.
+2. Silver Layer – Cleaned Data
+The Silver layer contains cleaned and validated data.
+
+Operations include:
+- Removing duplicates.
+- Handling NULL values.
+- Validating records.
+- Correcting data types.
+- Standardizing formats.
+Example:
+EmployeeId	Name	Salary
+1	Rahul	30000
+2	Amit	45000
+Now duplicate and invalid records have been handled according to business rules.
+3. Gold Layer – Business-Ready Data
+The Gold layer contains aggregated and business-ready data.
+
+Example:
+Department	TotalEmployees	AverageSalary
+IT	50	55000
+HR	20	40000
+Sales	30	45000
+This data can be used by:
+- Power BI
+- Tableau
+- Business analysts
+- Management reports
+- Machine Learning models
+Difference between Bronze, Silver, and Gold
+Layer	Data condition	Purpose
+Bronze	Raw	Original data storage
+Silver	Cleaned	Validated and transformed data
+Gold	Aggregated	Business reporting and analytics
+
+
+=========================================================================
+Databricks Architecture
+Now let's understand the major components of the Databricks platform.
+refer image- DataBricks-2.png
+
+1. Workspace
+A Workspace is the development environment where developers and data engineers work.
+
+It provides access to:
+- Notebooks
+- Queries
+- Dashboards
+- Jobs and Workflows
+- Data exploration
+- Other development resources
+2. Notebooks
+Notebooks allow developers to write and execute code.
+
+Databricks notebooks support:
+- Python
+- SQL
+- Scala
+- R
+Example Python code:
+print("Hello Databricks")
+
+Compute / Clusters
+Compute resources execute your code.
+
+In Databricks, compute can be provided through different options, including:
+- All-purpose compute.
+- Job compute.
+- SQL warehouses.
+- Serverless compute, where available.
+A compute cluster provides the resources needed to run Spark workloads.
+4. Unity Catalog
+Unity Catalog is Databricks' centralized data governance solution.
+
+It manages:
+- Data access permissions.
+- Tables and views.
+- Data discovery.
+- Data lineage.
+- Auditing.
+- Data governance.
+For example:
+
+Suppose your company has three departments:
+- HR
+- Finance
+- IT
+You can configure permissions so HR employees access HR data, while Finance employees access financial data.
+5. Databricks Workflows
+Workflows are used to automate data processing tasks.
+
+Suppose your company needs to execute these tasks every day:
+1. Read customer data.
+2. Clean customer data.
+3. Calculate daily sales.
+4. Update Gold tables.
+5. Refresh Power BI reports.
+You can organize these tasks into a workflow and schedule them.
+6. Databricks SQL
+Databricks SQL is used to query data and build analytical dashboards.
+
+Example:
+SELECT
+    Department,
+    COUNT(*) AS TotalEmployees,
+    AVG(Salary) AS AverageSalary
+FROM Employee
+GROUP BY Department;
+
+MLflow
+
+MLflow helps manage the machine learning lifecycle.
+
+It supports:
+- Experiment tracking.
+- Model training.
+- Model evaluation.
+- Model registration.
+- Model deployment.
+It is used in machine learning projects alongside Databricks.
+
+======================================================================
+Real-Time Project: E-commerce Data Engineering Using Databricks
+Let's understand how a real company might use Databricks.
+
+Suppose you are working as a Data Engineer in an e-commerce company.
+
+The company receives data from:
+- SQL Server
+- Website
+- Mobile application
+- Payment gateway
+- Customer reviews
+- AWS S3 files
+Your responsibility is to collect, clean, transform, and prepare data for business reporting.
+refer- image DataLake12.png
+Step 1: Data Sources
+Data comes from multiple sources.
+
+Example:
+
+SQL Server:
+SELECT * FROM Orders;
+
+
+JSON file:
+{
+  "OrderId": 101,
+  "CustomerId": 1,
+  "Amount": 5000
+}
+
+
+CSV file:
+ProductId,ProductName,Price
+1,Laptop,50000
+2,Mobile,20000
+
+
+Step 2: Data Ingestion
+We bring data into the Data Lake.
+
+For example, data may be stored in:
+- AWS S3
+- Azure Data Lake Storage
+- Google Cloud Storage
+Databricks can read the data from these storage systems.
+Step 3: Bronze Layer
+Store raw data in Delta tables.
+df = spark.read.option(
+    "header", True
+).csv("/Volumes/raw/orders.csv")
+
+df.write.format("delta") \
+    .mode("append") \
+    .saveAsTable("bronze_orders")
+
+
+Step 4: Silver Layer
+Clean the data.
+silver_df = df.dropDuplicates(
+    ["OrderId"]
+).filter(
+    df["Amount"].isNotNull()
+)
+
+
+Save cleaned data:
+silver_df.write.format("delta") \
+    .mode("overwrite") \
+    .saveAsTable("silver_orders")
+
+
+Step 5: Gold Layer
+Calculate total sales by customer.
+from pyspark.sql.functions import sum
+
+gold_df = silver_df.groupBy(
+    "CustomerId"
+).agg(
+    sum("Amount").alias("TotalSales")
+)
+
+
+Save the Gold table:
+gold_df.write.format("delta") \
+    .mode("overwrite") \
+    .saveAsTable("gold_customer_sales")
+
+
+Step 6: Reporting
+Connect the Gold data to Power BI.
+
+Example report:
+- Total sales.
+- Total customers.
+- Top-selling products.
+- Monthly revenue.
+- City-wise sales.
+This is a complete example of a Data Engineering pipeline.
+==================================================================================
+Difference Between AWS Glue and Databricks
+Since AWS Glue and PySpark are also part of your cloud and data engineering learning, this comparison is important.
+AWS Glue
+
+AWS data integration service
+
+
+
+Databricks
+
+Data and AI platform
+
+
+Feature   			AWS Glue							Databricks
+Main purpose		Data integration and ETL			Data engineering, analytics and AI
+Processing			Apache Spark						Apache Spark and other compute options
+Programming			Python, PySpark, Scala				Python, SQL, Scala, R
+Storage				Usually external storage like S3	Usually external cloud storage
+Data catalog		AWS Glue Data Catalog				Unity Catalog
+ETL					Yes									Yes
+Workflows			Glue Workflows						Databricks Workflows
+ML					Integration with AWS ML services	MLflow and AI capabilities
+Cloud				AWS									AWS, Azure, GCP
+Important: Databricks is not simply another name for AWS Glue. They are different platforms with overlapping data engineering capabilities.
+
+For example:
+- AWS Glue can execute PySpark ETL jobs using AWS-managed infrastructure.
+- Databricks provides a broader environment for data engineering, SQL analytics, governance, and AI.
+
+Data Lake vs Data Warehouse vs Databricks vs Delta Lake
+This is an important interview question.
+Technology	What is it?	Main purpose
+Data Lake	Storage architecture	Store large amounts of raw and processed data
+Data Warehouse	Analytical data system	Reporting and structured analytics
+Apache Spark	Processing engine	Distributed data processing
+Delta Lake	Storage framework	Reliable tables on Data Lakes
+Databricks	Data and AI platform	Data processing, analytics, and AI
+PySpark	Python API for Spark	Write distributed data processing code
+Lakehouse	Architecture	Combine Data Lake and Warehouse capabilities
+12. Important Databricks Terminology
+Learn these terms because they are frequently used in interviews and real projects.
+Term	Meaning
+DBFS	Legacy Databricks File System abstraction
+Unity Catalog	Centralized governance
+Delta Table	Table stored using Delta Lake format
+Notebook	Environment to write and execute code
+Cluster	Computing resources for processing
+Driver	Coordinates Spark execution
+Executor	Executes Spark tasks
+Job	Executes a data processing task
+Workflow	Coordinates multiple tasks
+Databricks SQL	SQL analytics environment
+Auto Loader	Incrementally ingests files from cloud storage
+Delta Live Tables / Lakeflow Spark Declarative Pipelines	Declarative data pipeline development
+MLflow	Machine learning lifecycle management
+Medallion Architecture	Bronze, Silver, Gold data layers
+Photon	Databricks' vectorized query engine
+13. Important Interview Questions and Answers
+Q1. What is Databricks?
+
+Databricks is a cloud-based data and AI platform used for data engineering, data analytics, machine learning, and large-scale data processing. It is built around Apache Spark and supports Lakehouse architecture.
+
+Q2. What is a Data Lake?
+
+A Data Lake is a centralized storage system that stores structured, semi-structured, and unstructured data in its original or processed format.
+
+Q3. What is Delta Lake?
+
+Delta Lake is an open-source storage framework that provides ACID transactions, schema enforcement, schema evolution, and time travel capabilities for Data Lakes.
+
+Q4. What is Medallion Architecture?
+
+Medallion Architecture is a data organization approach that divides data into three layers:
+- Bronze: Raw data.
+- Silver: Cleaned data.
+- Gold: Aggregated and business-ready data.
+Q5. What is Unity Catalog?
+
+Unity Catalog is a centralized governance solution that manages data access, permissions, lineage, and auditing in Databricks.
+
+Q6. What is PySpark?
+
+PySpark is the Python API for Apache Spark that enables distributed data processing using Python.
+
+Q7. What is the difference between Spark and Databricks?
+
+Spark is an open-source data processing engine. Databricks is a broader platform that provides Spark-based processing along with notebooks, workflows, governance, SQL analytics, and machine learning capabilities.
+
+Q8. What is Time Travel in Delta Lake?
+
+Time Travel allows users to query previous versions of Delta tables using retained transaction history.
+
+Q9. What is Auto Loader?
+
+Auto Loader is a Databricks feature for incrementally and efficiently discovering and ingesting new files from cloud storage.
+
+Q10. What is Lakehouse Architecture?
+
+Lakehouse architecture combines the flexible storage capabilities of Data Lakes with important data management and analytical capabilities of Data Warehouses.
+
