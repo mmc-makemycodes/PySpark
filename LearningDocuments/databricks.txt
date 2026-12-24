@@ -1,0 +1,305 @@
+Run the below command
+
+spark.sql("""
+SELECT
+    current_catalog(),
+    current_schema()
+""").show()
+
+
+
+Create a Unity Catalog Volume
+spark.sql("""
+CREATE VOLUME IF NOT EXISTS
+workspace.default.employee_volume
+""")
+
+If successful, your Volume is created.
+
+You can verify it:
+
+spark.sql("""
+SHOW VOLUMES IN workspace.default
+""").show()
+
+
+Step 3 – Upload your CSV file
+We will upload the file through the Databricks interface.
+
+Follow these steps:
+1. Open Databricks workspace.
+2. Click New.
+3. Select Add or upload data.
+4. Select Upload files to a volume.
+5. Select catalog: workspace (or your actual catalog).
+6. Select schema: default.
+7. Select volume: employee_volume.
+8. Upload employees.csv.
+
+your file path will be
+/Volumes/workspace/default/employee_volume/employees.csv
+
+Replace workspace if your catalog has a different name.
+
+Read CSV using PySpark
+Now execute:
+file_path = "/Volumes/workspace/default/employee_volume/employees.csv"
+
+df = (spark.read
+      .format("csv")
+      .option("header", True)
+      .option("inferSchema", True)
+      .load(file_path))
+
+display(df)
+
+Step 5 – Verify the file exists
+You can also check the uploaded file:
+display(
+    dbutils.fs.ls(
+        "/Volumes/workspace/default/employee_volume/"
+    )
+)
+
+
+spark.sql("SHOW CATALOGS").show()
+
+Check your default schema
+Run this code:
+spark.sql("""
+SHOW SCHEMAS IN workspace
+""").show()
+
+You should find the default schema.
+
+Create employee Volume
+Execute:
+spark.sql("""
+CREATE VOLUME IF NOT EXISTS
+workspace.default.employee_volume
+""")
+
+
+Step 3 – Verify Volume creation
+spark.sql("""
+SHOW VOLUMES IN workspace.default
+""").show()
+
+
+Expected result:
++----------------+
+| volume_name    |
++----------------+
+| employee_volume|
++----------------+
+
+
+Step 4 – Upload employees.csv
+1. Click New in Databricks.
+2. Select Add or upload data.
+3. Select Upload files to a volume.
+4. Choose:
+   - Catalog: workspace
+   - Schema: default
+   - Volume: employee_volume
+5. Upload employees.csv.
+Your final file path will be:
+/Volumes/workspace/default/employee_volume/employees.csv
+
+
+Step 5 – Read CSV
+file_path = "/Volumes/workspace/default/employee_volume/employees.csv"
+
+df = (spark.read
+      .format("csv")
+      .option("header", True)
+      .option("inferSchema", True)
+      .load(file_path))
+
+display(df)
+===================================
+What is Delta Lake?
+Delta Lake is an open-source storage framework built on top of Parquet files.
+
+It adds capabilities such as:
+- ACID transactions.
+- Schema enforcement.
+- Schema evolution.
+- Time Travel.
+- UPDATE and DELETE operations.
+- MERGE (Insert and Update).
+
+Create your first Delta table
+We will continue using our employee dataset.
+
+First, create the DataFrame:
+employee_data = [
+    (101, "Rahul", "IT", 75000),
+    (102, "Amit", "HR", 45000),
+    (103, "Priya", "Finance", 65000),
+    (104, "Neha", "IT", 85000),
+    (105, "Vijay", "Finance", 55000)
+]
+
+columns = [
+    "EmployeeId",
+    "Name",
+    "Department",
+    "Salary"
+]
+
+employees_df = spark.createDataFrame(
+    employee_data,
+    columns
+)
+
+display(employees_df)
+
+We will store the table in your existing catalog:
+
+workspace.default
+
+Create the Delta table:
+employees_df.write \
+    .format("delta") \
+    .mode("overwrite") \
+    .saveAsTable("workspace.default.employees_delta")
+	
+Read the Delta table
+df = spark.read \
+    .format("delta") \
+    .table("workspace.default.employees_delta")
+
+display(df)
+
+You can also read it using SQL:
+SELECT *
+FROM workspace.default.employees_delta;
+
+INSERT – Add new employees
+Suppose HR hires two new employees.
+INSERT INTO workspace.default.employees_delta
+VALUES
+(106, 'Ankit', 'IT', 90000),
+(107, 'Simran', 'HR', 60000);
+
+
+MERGE – Insert or Update (Upsert)
+Important interview topic
+MERGE is one of the most useful Delta Lake operations.
+
+Suppose we receive new employee records from an external HR system.
+
+Some employees already exist, and some are new.
+
+Our requirement:
+- If EmployeeId already exists, update the employee.
+- If EmployeeId does not exist, insert a new employee.
+First, create a source DataFrame:
+
+source_data = [
+    (101, "Rahul", "IT", 100000),
+    (102, "Amit", "HR", 50000),
+    (108, "Rohit", "Marketing", 70000)
+]
+
+source_columns = [
+    "EmployeeId",
+    "Name",
+    "Department",
+    "Salary"
+]
+
+source_df = spark.createDataFrame(
+    source_data,
+    source_columns
+)
+
+source_df.createOrReplaceTempView("source_employees")
+
+
+Now execute this SQL:
+MERGE INTO workspace.default.employees_delta AS target
+
+USING source_employees AS source
+
+ON target.EmployeeId = source.EmployeeId
+
+WHEN MATCHED THEN
+    UPDATE SET
+        target.Name = source.Name,
+        target.Department = source.Department,
+        target.Salary = source.Salary
+
+WHEN NOT MATCHED THEN
+    INSERT (
+        EmployeeId,
+        Name,
+        Department,
+        Salary
+    )
+    VALUES (
+        source.EmployeeId,
+        source.Name,
+        source.Department,
+        source.Salary
+    );
+	
+Verify:
+SELECT *
+FROM workspace.default.employees_delta
+ORDER BY EmployeeId;
+
+DESCRIBE HISTORY – View table history
+Delta Lake maintains transaction history.
+
+Execute:DESCRIBE HISTORY workspace.default.employees_delta;
+
+Time Travel – Read previous table versions
+Very important
+Suppose somebody accidentally updates employee salaries.
+
+You want to see the previous data without changing the current table.
+
+First, check history:
+DESCRIBE HISTORY workspace.default.employees_delta;
+
+
+Suppose you want to read version 0:
+SELECT *
+FROM workspace.default.employees_delta
+VERSION AS OF 0;
+
+
+You can also read a particular timestamp:
+SELECT *
+FROM workspace.default.employees_delta
+TIMESTAMP AS OF '2026-12-23 10:00:00';
+
+
+Replace the timestamp with an actual timestamp from your table history.
+
+Time Travel lets you query historical table versions, subject to the availability of the underlying data files and retention settings.
+10. Restore an earlier version
+Suppose your current table is incorrect and you want to restore version 0.
+RESTORE TABLE workspace.default.employees_delta
+TO VERSION AS OF 0;
+
+
+This creates a new transaction that restores the table's previous state.
+
+Important: RESTORE changes the current table. It is not just a historical read.
+11. Schema Enforcement
+Suppose your existing table contains:
+EmployeeId : Integer
+Name       : String
+Department : String
+Salary     : Integer
+
+
+Now somebody tries to insert incompatible data.
+
+Delta Lake enforces the table schema and rejects incompatible writes rather than silently accepting invalid column structures.
+
+You can inspect the schema:
+DESCRIBE TABLE workspace.default.employees_delta;
